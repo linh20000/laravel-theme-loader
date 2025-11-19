@@ -21,9 +21,4 @@ return [
             ],
         ]
     ],
-    'precache' => [
-        'resources/views',
-        'resources/routes',
-        'app/Controllers',
-    ],
 ];

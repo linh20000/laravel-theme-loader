@@ -1,28 +1,19 @@
 <?php
 namespace Ommania\ThemeLoader\Http\Middleware;
-
-
 use Closure;
-use Ommania\ThemeLoader\ThemeZipService;
-use Illuminate\Support\Facades\View;
-
+use Illuminate\Http\Request;
+use Ommania\ThemeLoader\Services\ThemeLoaderService;
 
 class InjectTheme
 {
-    protected ThemeZipService $loader;
-    public function __construct(ThemeZipService $loader)
+    public function handle(Request $request, Closure $next)
     {
-        $this->loader = $loader;
-    }
+        $themeName = tenant("theme");
 
-    public function handle($request, Closure $next, $theme = null)
-    {
-        $theme = $theme ?? $request->header('X-THEME') ?? config('app.name');
-
-
-        View::share('current_theme', $theme);
-
-
+        if (!$themeName) {
+            return $next($request);
+        }
+        app(ThemeLoaderService::class)->loadTheme($themeName);
         return $next($request);
     }
 }
